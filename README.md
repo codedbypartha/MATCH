@@ -13,11 +13,10 @@ Users inspect side-by-side orientation, rotate and scale the moving ("top") sect
 ## Repository Structure
 
 ```text
-match/
+MATCH/
 ├── app.py              # FastAPI backend (OME-TIFF I/O, full-res warping, matrix export)
 ├── index.html          # Browser UI (side-by-side view, rotation, scale, zoom/drag, export)
 ├── requirements.txt    # Python dependencies
-├── start_windows.bat   # Optional Windows one-click launcher
 └── README.md
 ```
 
@@ -27,8 +26,8 @@ match/
 
 ### 1. Clone and enter the directory
 ```bash
-git clone <your-repo-url>
-cd match
+git clone https://github.com/codedbypartha/MATCH.git
+cd MATCH
 ```
 
 ### 2. Create an isolated Python environment
@@ -56,7 +55,6 @@ uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 Open **`http://localhost:8000`** in your browser.
 
-*(On Windows, you can also double-click `start_windows.bat` if included.)*
 
 ---
 
@@ -67,7 +65,7 @@ Because full-resolution `.ome.tiff` processing happens on the server and the UI 
 ### 1. Launch `uvicorn` on the HPC node
 In your HPC terminal (ideally inside a `tmux`/`screen` session or an interactive compute allocation with enough RAM for your largest section):
 ```bash
-cd /path/to/tissue_align_pro
+cd /path/to/MATCH
 uvicorn app:app --host 127.0.0.1 --port 8421
 ```
 - If port `8421` (or `8000`) is already in use, pick another free port (e.g., a port derived from your `SLURM_JOB_ID` or UID).
@@ -93,5 +91,4 @@ Navigate to **`http://localhost:8421`** (or your chosen local port) in your desk
 
 - **Temp storage (`WORKSPACE`):** `app.py` currently writes session files under `tempfile.gettempdir()`. On HPC nodes with small `/tmp` quotas, point `WORKSPACE` to a scratch or project directory with sufficient space.
 - **Session state:** Sessions are stored in memory (`SESSIONS`), so run a single `uvicorn` worker (`--workers 1`) unless you add persistent session storage.
-- **Data governance:** Keep unpublished, clinical, or restricted tissue sections inside approved institutional/HPC enclaves.
 - **Multi-dimensional TIFFs:** 4D stacks currently take the first Z/T slice for 2D registration; verify `axes` and channel ordering (`CYX` vs `YXC`) on your exports.
