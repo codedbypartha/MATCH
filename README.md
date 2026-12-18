@@ -1,3 +1,4 @@
+![TissueAlign Pro](banner.jpeg)
 # TissueAlign Pro
 
 Interactive full-resolution 2D image registration web application for consecutive tissue sections (`.ome.tiff`, `.tif`/`.tiff`, `.png`, `.jpg`), built with a **FastAPI + `tifffile` + OpenCV** backend and a browser-based UI.
