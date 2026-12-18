@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TissueAlign Pro — OME-TIFF Full-Resolution Registration</title>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=zMyX_3vCG9sSDoMt1A0DLTYVciOUmKbKH4kLlbP8B_Jz1M3SRuLYDTfHGI3MggJMdDIhYT3pgbL3kyFydUP7IHOZAMScjPHRP7_AxXyh4JWXxIIOuWS2Ms7rbw41iCw-FLyXyivXNyxfNLozTdyljTxE77BbHef3Gp7jAnFtWcJzw5Vxwu0d7fixpxL7JRqYtxERxpbG2xoacl3j8fMLJkAlHW0omlD9smmFXWkuAKPyhFqw2W-U6-j2HHB6Sg1j_W45M9noDhUFV5aeUZHaJoRD-y3QD-toYLYrgcmCZlOqP96Dg7BC6jPtSWqpWm80D1e1LTycBlq4_ppgvYMjSjTgRKHfYrZXeqYRoIJ07duHsyC5TmjK45UjI_krfo9ZbnY_C82rfTEOZ3AosC3sSNjm7N8Hv6kHisPbi3RTF4CxkmkS_LIf9ec3I19LCwQP_L_CgGKyH4s17XEC1Ln84ECI5Qae5JAJ79eVVnelOeNzxpZgc0Z3vAVxyjVrj8PA39puAgTYxZYFBUfJ1Q534Wdd1xBjAv_6gaT2W6PIr-smZ2ssoETOZ8Ba2d3tWkJbFkmEx6LQfERBJF8LjQJyydjEO2iy4ot_WhwJtOCVjTk" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly90ZWljaGxhYi0xLmpjYmMucHJpdmF0ZS5jYW0uYWMudWsvamh1Yi91c2VyL3BjNzk0L2ZpbGVzL2RhdGEvcGM3OTQvdGlzc3VlX2FsaWduX3Byby9pbmRleC5odG1sP194c3JmPU1ud3hPakI4TVRBNk1UYzVOelV4TURRME1IdzFPbDk0YzNKbWZERTBPRHBhZW1RMFZsZFZNV05HVWtaVFZXUnRUakpTVVZFd1ZrTmFSMlJ4WVVWd2NsWkZjR1pSYkRsUlkydHdRMDFWWTNsYVJtaHVWMnhzY1U1RU1EWk9iVWswV1dwU2JFMHlVbWxPUkZFMFQxUlpNMDVxWTNkTlJHeHBUbnBWTVU5SFZtMWFSR2h0VG1wSmVFMVVUWHBQUkZKdFdsZEthRTVVWTNwTlJGVTFXbTFGTkZscVZYaFpWMWt4VGxkS2FGa3lUVEpOZHowOWZEZzNNR0ZsTnpRNE4yUmxOR1kzT1dFd1l6azFNV1kxTWpnMU1qTTJPR1U0TkRSbVpEVXlZemcxWkRoaU5tWmlaRFkyWkdWaE1XTmlNbVZqTnpZM1kyRQ"/><style>
+    :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#10b981; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; background: rgba(56,189,248,0.18); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .workspace { display: flex; flex: 1; overflow: hidden; }
+    .sidebar { width: 320px; background: var(--panel); border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .card h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .file-btn { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    input[type="file"] { font-size: 12px; color: var(--muted); }
+    .meta { font-size: 11px; color: var(--accent); line-height: 1.4; }
+    .control-row { display: flex; flex-direction: column; gap: 4px; }
+    .control-row label { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .btn { background: #334155; color: var(--text); border: 1px solid #475569; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .btn:hover { background: #475569; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-green { background: var(--green); color: #0f172a; border-color: var(--green); }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .main { flex: 1; display: flex; flex-direction: column; position: relative; background: #090d16; }
+    .tabs { display: flex; gap: 6px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border); align-items: center; }
+    .tab { padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; border: 1px solid transparent; color: var(--muted); }
+    .tab.active { background: rgba(56,189,248,0.15); color: var(--accent); border-color: rgba(56,189,248,0.4); }
+    .view-area { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    #sideBySide { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; height: 100%; padding: 20px; }
+    .sbs-box { border: 1px dashed var(--border); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #020617; position: relative; }
+    .sbs-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .sbs-label { position: absolute; top: 8px; left: 8px; background: rgba(15,23,42,0.85); padding: 3px 8px; border-radius: 4px; font-size: 11px; }
+    #overlapCanvas { cursor: grab; display: block; }
+    #overlapCanvas:active { cursor: grabbing; }
+    .status { font-size: 11px; color: var(--muted); margin-left: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TissueAlign Pro <span class="badge">Full-Res OME-TIFF Engine</span></h1>
+    <div id="statusText" class="status">Ready — upload Base & Top tissue sections</div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="card">
+        <h3>1. Load Tissue Sections</h3>
+        <div class="file-btn">
+          <strong>Base Image (.ome.tiff, .tif, .png, .jpg)</strong>
+          <input type="file" id="baseInput" accept=".tif,.tiff,.ome.tiff,.png,.jpg,.jpeg" />
+          <div id="baseMeta" class="meta"></div>
+        </div>
+        <div class="file-btn">
+          <strong>Top Image (to register)</strong>
+          <input type="file" id="topInput" accept=".tif,.tiff,.ome.tiff,.png,.jpg,.jpeg" />
+          <div id="topMeta" class="meta"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Rotation & Scale</h3>
+        <div class="control-row">
+          <label><span>Rotation</span><span id="angleVal">0.0°</span></label>
+          <input type="range" id="angleSlider" min="-180" max="180" step="0.1" value="0" />
+        </div>
+        <div class="control-row">
+          <label><span>Scale X</span><span id="scaleXVal">1.00×</span></label>
+          <input type="range" id="scaleXSlider" min="0.2" max="3.0" step="0.005" value="1" />
+        </div>
+        <div class="control-row">
+          <label><span>Scale Y</span><span id="scaleYVal">1.00×</span></label>
+          <input type="range" id="scaleYSlider" min="0.2" max="3.0" step="0.005" value="1" />
+        </div>
+        <label style="font-size:12px; display:flex; align-items:center; gap:6px; color:#cbd5e1;">
+          <input type="checkbox" id="lockAspect" checked /> Lock aspect ratio
+        </label>
+        <div class="control-row">
+          <label><span>Overlay Opacity</span><span id="opacityVal">60%</span></label>
+          <input type="range" id="opacitySlider" min="0" max="1" step="0.02" value="0.6" />
+        </div>
+        <div class="btn-grid">
+          <button class="btn" id="resetBtn">Reset Transform</button>
+          <button class="btn" id="toggleBoxBtn">Show Box: ON</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Zoom & Fine X/Y</h3>
+        <div class="control-row">
+          <label><span>Canvas Zoom</span><span id="zoomVal">100%</span></label>
+          <input type="range" id="zoomSlider" min="0.25" max="5" step="0.05" value="1" />
+        </div>
+        <div style="font-size:11px; color:var(--muted);">
+          Tip: Drag directly on the canvas to nudge the top image (X/Y).<br/>
+          Current Offset: <strong id="offsetVal" style="color:var(--text);">X: 0.0, Y: 0.0 px</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. Full-Resolution Export</h3>
+        <button class="btn btn-primary" id="exportTiffBtn">Export Registered .ome.tiff (Full-Res)</button>
+        <button class="btn btn-green" id="exportMatrixBtn">Export QuPath Matrix (.json)</button>
+        <button class="btn" id="exportOverlayBtn">Export Overlapped Preview (.png)</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="tabs">
+        <div class="tab active" data-view="side">Side-by-Side Orientation</div>
+        <div class="tab" data-view="overlap">Interactive Overlap & Align</div>
+      </div>
+
+      <div class="view-area" id="viewArea">
+        <div id="sideBySide">
+          <div class="sbs-box"><span class="sbs-label">Base (Reference)</span><img id="sbsBase" /></div>
+          <div class="sbs-box"><span class="sbs-label">Top (Moving)</span><img id="sbsTop" /></div>
+        </div>
+        <canvas id="overlapCanvas" style="display:none;"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let sessionId = null;
+    let baseImg = null, topImg = null;
+    let state = { angle: 0, scaleX: 1, scaleY: 1, tx: 0, ty: 0, opacity: 0.6, zoom: 1, showBox: true };
+    let dragging = false, lastX = 0, lastY = 0;
+
+    const canvas = document.getElementById("overlapCanvas");
+    const ctx = canvas.getContext("2d");
+    const statusEl = document.getElementById("statusText");
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    async function uploadFile(role, file) {
+      if (!file) return;
+      setStatus(`Reading & normalizing ${role} image (${file.name})...`);
+      const fd = new FormData();
+      fd.append("file", file);
+      if (sessionId) fd.append("session_id", sessionId);
+
+      const res = await fetch(`/api/upload/${role}`, { method: "POST", body: fd });
+      const data = await res.json();
+      sessionId = data.session_id;
+
+      const m = data.meta;
+      const phys = m.physical_size_x ? ` | ${m.physical_size_x.toFixed(4)} ${m.unit}/px` : "";
+      document.getElementById(role + "Meta").textContent =
+        `Original: ${m.width} × ${m.height} px | ${m.channels}ch ${m.dtype}${phys}`;
+
+      const img = new Image();
+      img.onload = () => {
+        if (role === "base") {
+          baseImg = img;
+          document.getElementById("sbsBase").src = img.src;
+        } else {
+          topImg = img;
+          document.getElementById("sbsTop").src = img.src;
+        }
+        draw();
+        setStatus(`Loaded ${m.filename} (original resolution preserved on server)`);
+      };
+      img.src = data.preview_url + "?t=" + Date.now();
+    }
+
+    document.getElementById("baseInput").addEventListener("change", (e) => uploadFile("base", e.target.files[0]));
+    document.getElementById("topInput").addEventListener("change", (e) => uploadFile("top", e.target.files[0]));
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        const view = t.dataset.view;
+        document.getElementById("sideBySide").style.display = view === "side" ? "grid" : "none";
+        canvas.style.display = view === "overlap" ? "block" : "none";
+        if (view === "overlap") { resizeCanvas(); draw(); }
+      });
+    });
+
+    function resizeCanvas() {
+      const rect = document.getElementById("viewArea").getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    window.addEventListener("resize", () => { resizeCanvas(); draw(); });
+
+    function draw() {
+      if (!canvas.width || !canvas.height) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!baseImg) return;
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const fit = Math.min((canvas.width * 0.9) / baseImg.width, (canvas.height * 0.9) / baseImg.height);
+      const dispScale = fit * state.zoom;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(dispScale, dispScale);
+
+      // Base image
+      ctx.globalAlpha = 1.0;
+      ctx.drawImage(baseImg, -baseImg.width / 2, -baseImg.height / 2);
+
+      // Top image
+      if (topImg) {
+        ctx.save();
+        ctx.translate(state.tx, state.ty);
+        ctx.rotate((state.angle * Math.PI) / 180);
+        ctx.scale(state.scaleX, state.scaleY);
+        ctx.globalAlpha = state.opacity;
+        ctx.drawImage(topImg, -topImg.width / 2, -topImg.height / 2);
+
+        if (state.showBox) {
+          ctx.globalAlpha = 1.0;
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2 / Math.max(0.1, dispScale * state.scaleX);
+          ctx.setLineDash([8 / dispScale, 4 / dispScale]);
+          ctx.strokeRect(-topImg.width / 2, -topImg.height / 2, topImg.width, topImg.height);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+
+      document.getElementById("offsetVal").textContent = `X: ${state.tx.toFixed(1)}, Y: ${state.ty.toFixed(1)} px`;
+    }
+
+    // Sliders
+    document.getElementById("angleSlider").addEventListener("input", (e) => {
+      state.angle = parseFloat(e.target.value);
+      document.getElementById("angleVal").textContent = state.angle.toFixed(1) + "°";
+      draw();
+    });
+    document.getElementById("scaleXSlider").addEventListener("input", (e) => {
+      state.scaleX = parseFloat(e.target.value);
+      document.getElementById("scaleXVal").textContent = state.scaleX.toFixed(2) + "×";
+      if (document.getElementById("lockAspect").checked) {
+        state.scaleY = state.scaleX;
+        document.getElementById("scaleYSlider").value = state.scaleY;
+        document.getElementById("scaleYVal").textContent = state.scaleY.toFixed(2) + "×";
+      }
+      draw();
+    });
+    document.getElementById("scaleYSlider").addEventListener("input", (e) => {
+      state.scaleY = parseFloat(e.target.value);
+      document.getElementById("scaleYVal").textContent = state.scaleY.toFixed(2) + "×";
+      if (document.getElementById("lockAspect").checked) {
+        state.scaleX = state.scaleY;
+        document.getElementById("scaleXSlider").value = state.scaleX;
+        document.getElementById("scaleXVal").textContent = state.scaleX.toFixed(2) + "×";
+      }
+      draw();
+    });
+    document.getElementById("opacitySlider").addEventListener("input", (e) => {
+      state.opacity = parseFloat(e.target.value);
+      document.getElementById("opacityVal").textContent = Math.round(state.opacity * 100) + "%";
+      draw();
+    });
+    document.getElementById("zoomSlider").addEventListener("input", (e) => {
+      state.zoom = parseFloat(e.target.value);
+      document.getElementById("zoomVal").textContent = Math.round(state.zoom * 100) + "%";
+      draw();
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = { ...state, angle: 0, scaleX: 1, scaleY: 1, tx: 0, ty: 0, zoom: 1 };
+      document.getElementById("angleSlider").value = 0; document.getElementById("angleVal").textContent = "0.0°";
+      document.getElementById("scaleXSlider").value = 1; document.getElementById("scaleXVal").textContent = "1.00×";
+      document.getElementById("scaleYSlider").value = 1; document.getElementById("scaleYVal").textContent = "1.00×";
+      document.getElementById("zoomSlider").value = 1; document.getElementById("zoomVal").textContent = "100%";
+      draw();
+    });
+    document.getElementById("toggleBoxBtn").addEventListener("click", (e) => {
+      state.showBox = !state.showBox;
+      e.target.textContent = "Show Box: " + (state.showBox ? "ON" : "OFF");
+      draw();
+    });
+
+    // Drag to pan top image X/Y
+    canvas.addEventListener("mousedown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging || !baseImg) return;
+      const fit = Math.min((canvas.width * 0.9) / baseImg.width, (canvas.height * 0.9) / baseImg.height);
+      const dispScale = fit * state.zoom;
+      state.tx += (e.clientX - lastX) / dispScale;
+      state.ty += (e.clientY - lastY) / dispScale;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      draw();
+    });
+
+    // Export helper
+    async function doExport(exportType, label) {
+      if (!sessionId) return alert("Please upload both Base and Top images first.");
+      setStatus(`Generating ${label}...`);
+      const fd = new FormData();
+      fd.append("session_id", sessionId);
+      fd.append("angle_deg", state.angle);
+      fd.append("scale_x", state.scaleX);
+      fd.append("scale_y", state.scaleY);
+      fd.append("tx_preview", state.tx);
+      fd.append("ty_preview", state.ty);
+      fd.append("opacity", state.opacity);
+      fd.append("export_type", exportType);
+
+      const res = await fetch("/api/export", { method: "POST", body: fd });
+      if (!res.ok) {
+        const err = await res.text();
+        setStatus("Export failed: " + err);
+        return alert("Export failed: " + err);
+      }
+      const blob = await res.blob();
+      const disp = res.headers.get("Content-Disposition") || "";
+      const match = disp.match(/filename="?([^"]+)"?/);
+      const filename = match ? match[1] : `export_${exportType}`;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      setStatus(`Exported ${filename}`);
+    }
+
+    document.getElementById("exportTiffBtn").addEventListener("click", () => doExport("registered_tif", "full-resolution OME-TIFF"));
+    document.getElementById("exportMatrixBtn").addEventListener("click", () => doExport("matrix", "QuPath affine matrix JSON"));
+    document.getElementById("exportOverlayBtn").addEventListener("click", () => doExport("overlay_png", "overlapped PNG"));
+  </script>
+</body>
+</html>
